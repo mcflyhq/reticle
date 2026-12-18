@@ -1,0 +1,1838 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		014DCF68F51A9E731ED62032 /* ScreenshotWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72AF33D2F77EF7BCD3CF4965 /* ScreenshotWorkspace.swift */; };
+		033AE2C6B086A6069ECB660A /* libReticleInspect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 696557C194CD3D753335A4D0 /* libReticleInspect.a */; };
+		05A1A83BB3465C0E7CE1EC9C /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		07450CEE1B87D82CCCC2D11E /* AccessRestart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508528F07FE064FA769D4A2F /* AccessRestart.swift */; };
+		0944D85076B4E60F5CC470C4 /* ScreenshotImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508552D375B9C406148E3F5F /* ScreenshotImportTests.swift */; };
+		0A0FE5B86A9DB0BB1AA777D9 /* MCPProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19745E17982415A0017AD1F9 /* MCPProtocol.swift */; };
+		0FA0DA50DB17AE83E10DD518 /* ImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49B7D14CADDCC14826D45C0 /* ImageRenderer.swift */; };
+		12BB7F124A880D3105372A72 /* ReticleUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EC80345A6D074AB8190E3B4 /* ReticleUpdater.swift */; };
+		142257A36C5243161A2A4AE1 /* TargetPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A420156318272FB26A6384C /* TargetPipelineTests.swift */; };
+		1636F92EA2378A7F83D19A35 /* SetupPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A2D06B094BDE17E54ADCAB /* SetupPresentation.swift */; };
+		1A5B19ADF1C1B2F8A6D6ED95 /* UncommittedPin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6940E246AE56C0C3A5BEBA8 /* UncommittedPin.swift */; };
+		201F1423C185F3DF80B79369 /* MarkdownExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFF3D008F654DC1BDA1D4214 /* MarkdownExporter.swift */; };
+		210801467DA6C5627645FDC1 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D80C9AB690371D0876ABA3E8 /* main.swift */; };
+		230CA9D417AB03CB6D500C6E /* AccessRestart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508528F07FE064FA769D4A2F /* AccessRestart.swift */; };
+		2388673CE5C7372AB9204B4C /* PasteboardExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDC977006DE7A5B64DF9DAE /* PasteboardExporter.swift */; };
+		2D6670C10C0DF2B22BF93E56 /* OverlayInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C8C18092086000C59FC424 /* OverlayInput.swift */; };
+		2F9DF6759CCBB053D74131CD /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC91125C12866E230DE3AC7 /* Models.swift */; };
+		322E8A2A4F7E077AF4001F9B /* FrameImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B4A78A748B008730305A8A /* FrameImageCache.swift */; };
+		3266122DD660B72961AC1281 /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		33735AF5AAB161880FCBDB14 /* OverlayCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442068DC57642594590ABC7B /* OverlayCanvasView.swift */; };
+		3597C78B74B9A0634C0D2379 /* ReticleUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EC80345A6D074AB8190E3B4 /* ReticleUpdater.swift */; };
+		369A84961776726FECA741E1 /* ReticleUpdaterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65634C49028ED67CD3A5AB31 /* ReticleUpdaterTests.swift */; };
+		38A4936770FF026EFCF9CBAC /* FeedbackReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2C72333058E8731CBDA8CA /* FeedbackReview.swift */; };
+		3A7DD40E4CBBA36219366081 /* libReticleMCPCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2C9B10AEB7AD6CF86DFB5726 /* libReticleMCPCore.a */; };
+		3AD561F97A3E824743B3F3A3 /* reticle-mark.svg in Resources */ = {isa = PBXBuildFile; fileRef = 2DD0E482F87C3E38D5BD09E4 /* reticle-mark.svg */; };
+		3DD44E6AFA3BB69B07E7741D /* OffscreenRecording.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9EE388D5A571A57C1EE792 /* OffscreenRecording.swift */; };
+		3F30C7E3DCE35ECF6E57A413 /* ReviewPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF559EF23760695ECF158496 /* ReviewPane.swift */; };
+		3FF37CE7EE625F938501E0FE /* ReticleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BDE95033F54CF3D413FEF06 /* ReticleTheme.swift */; };
+		4EE3010750BA49043663D823 /* TargetPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1472024A9B6EE845717D3A7 /* TargetPipeline.swift */; };
+		4FA8B955AABC9A9A2C94395C /* ThreadPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA411127DD373D6C7116BCB5 /* ThreadPersistenceTests.swift */; };
+		4FCEECF4747FF675DFAB2886 /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		50F5C84EB39DDA60E91258CB /* ImagePrivacyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706DDE89C0A8972C9651BAB8 /* ImagePrivacyTests.swift */; };
+		5496ECA8447D51890FCEEDFD /* FeedbackReviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC6556ECD950C7F618A8D82C /* FeedbackReviewTests.swift */; };
+		54F3921ED443BB7830A1DA10 /* TextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A1113777ACF14B32DBD46D /* TextExtractor.swift */; };
+		59560DE2D0D32662C0426575 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D5AAAC0436EF834DE2484C /* main.swift */; };
+		5E2F6B5C7EDB2BBAA1E1C834 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4396988BA35B93E8BA252DB /* OnboardingView.swift */; };
+		60F52A10F167B85ED3E4D3BA /* OverlayInputAccessTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF7525CA0C052B357EC13DC /* OverlayInputAccessTests.swift */; };
+		66298A3A8824A8473D0EAB32 /* ScreenshotWorkspaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB51B7508E2152313C8A9BF /* ScreenshotWorkspaceTests.swift */; };
+		6817D396CE07F58CB43668EC /* AnnotationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71B3BA39707F655EDEF2F730 /* AnnotationStore.swift */; };
+		6AC866AAA624A1376EC6531A /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6FAA63F090FD3EC073203D /* PermissionManager.swift */; };
+		6C9232725AD082F3A212739B /* MarkdownExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94B2A0800019558324F31A5A /* MarkdownExporterTests.swift */; };
+		6CFC7A82B92B7CE9FFB735D5 /* SetupPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4255ED133E11931534348707 /* SetupPresentationTests.swift */; };
+		6D2A529873491BF467E4E937 /* ClipCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC881CDC3B59E12B5D239777 /* ClipCacheTests.swift */; };
+		6D982DAB6453C5B7EA4D0BBA /* PopoverComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AAFC78D236D216E38A272E /* PopoverComposer.swift */; };
+		742BCCC5C4DA731DBBB8B46A /* OnboardingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1FD14973F27FED7595C9AA /* OnboardingTests.swift */; };
+		791C43A78B4919F21D545B32 /* ImageRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890CF37CC3422A2BD3D6D84D /* ImageRendererTests.swift */; };
+		793E34E3732852C893D6D700 /* FeedbackImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F437BC3455FD01A57E0E3C3 /* FeedbackImage.swift */; };
+		830776164CA5E556D7865B7D /* ClipReferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 440458BA1E96D45A439A8B0F /* ClipReferenceTests.swift */; };
+		83AE81B0A7E08E24E815A84D /* AnnotationDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D4128C4A98A14B35EEA016 /* AnnotationDraft.swift */; };
+		860E28DD7B4DAF48B1335356 /* CanvasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7346FF25D9F63C66C085B522 /* CanvasTests.swift */; };
+		878C5B60DE705B23D4C22C27 /* OffscreenSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A06A51F6893A699ABFE71EF /* OffscreenSession.swift */; };
+		87FEC6A254C8C478CC40605C /* StoreSecurityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10CBC1306D19DD47EB7F577 /* StoreSecurityTests.swift */; };
+		8B2EEDEE87036A557951F512 /* ComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62F7240DFD446788D99F35D /* ComposerTests.swift */; };
+		8F6D4ABE2A7AA70FCF7B55F5 /* ScreenshotEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E1FF43ADFAE613DDFF3BD7 /* ScreenshotEditorTests.swift */; };
+		924C9ACBF225777A939206B1 /* OverlayCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 442068DC57642594590ABC7B /* OverlayCanvasView.swift */; };
+		9268DF7753431F4221A52736 /* ScreenCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E163E96A552211B7FAD53C /* ScreenCapture.swift */; };
+		96EBCF018633B99C5247E0D3 /* OverlayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5849949E903043326CDB9C2A /* OverlayCoordinator.swift */; };
+		98A600A355996FCEC4B6D54A /* ScreenshotEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7117FA578B7FF2B3E422C48E /* ScreenshotEditor.swift */; };
+		A095C2BB6399BE8F5502E6A5 /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		A4BF53E17C87A43CB7860D16 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B86B5DFB1548E668C9A4B47 /* HotkeyManager.swift */; };
+		A58789B896E1B64CADEE2AA8 /* libReticleInspect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 696557C194CD3D753335A4D0 /* libReticleInspect.a */; };
+		A64C0AFB53403D78456EBBBE /* FrameImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B4A78A748B008730305A8A /* FrameImageCache.swift */; };
+		A7FD084C135E5FEEDE6AC742 /* PinInteractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31681A808E9A8A543089E88B /* PinInteractionTests.swift */; };
+		ACBF14A4CF7130B12540B227 /* AnnotationDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67D4128C4A98A14B35EEA016 /* AnnotationDraft.swift */; };
+		ACCC283F4088823BC408DF62 /* ReticleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BDE95033F54CF3D413FEF06 /* ReticleTheme.swift */; };
+		AFD0ED51403F911365BBF03A /* WebAndOCRTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500E1A0534FF52B01858DEA0 /* WebAndOCRTests.swift */; };
+		B44C962FEC758515A1ACE82C /* UncommittedPin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6940E246AE56C0C3A5BEBA8 /* UncommittedPin.swift */; };
+		B6C87FF1F7B7E611D12C2CD6 /* PopoverComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AAFC78D236D216E38A272E /* PopoverComposer.swift */; };
+		BCE54AAD8F8A2EBBA90D1E15 /* ReviewPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF559EF23760695ECF158496 /* ReviewPane.swift */; };
+		BDCED42E2EEC6380F2F202B8 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 124994A27D1B3D26BC3A9960 /* LICENSE */; };
+		C02A4DB25D3E8A2F15890CD1 /* APP-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = C1102E07AC3F060FE8F0CE26 /* APP-LICENSE.txt */; };
+		C20F573F42E6BDF9FA5C843A /* ToolbarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2F5DACCD5AEA2B69E5692A /* ToolbarPanel.swift */; };
+		C39EEC85010CDDB962961734 /* ReticleAppMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E3C5148D7457EF237B7C6 /* ReticleAppMain.swift */; };
+		C422FBE109E1068C851C78CC /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		C79796BEA5FAE7E5CF553DFE /* MCPConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479CDC7989D70420CAE47245 /* MCPConfigurator.swift */; };
+		C79E1C1CBB640727C15AB3AA /* AXInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = E30ABE4044F351C181DE37E6 /* AXInspector.swift */; };
+		C7A04D258AB459CC3F241D10 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B86B5DFB1548E668C9A4B47 /* HotkeyManager.swift */; };
+		C86511E050E351D7C02AAF8E /* SessionSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5021973696321DDA9397AA /* SessionSafetyTests.swift */; };
+		C9E572A52597BFFA60C46268 /* MCPHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51BEF3B247E0A537C39DCD4F /* MCPHandlers.swift */; };
+		CA6B5EDFF197429426ADAA4F /* FeedbackImageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331E7ACA5EDF6F661FBB2020 /* FeedbackImageTests.swift */; };
+		CC09382370D1D3CEE7C1BAC8 /* libReticleInspect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 696557C194CD3D753335A4D0 /* libReticleInspect.a */; };
+		CCF47CDA3EA0B9BB0B5DC4F8 /* ScreenshotWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72AF33D2F77EF7BCD3CF4965 /* ScreenshotWorkspace.swift */; };
+		CE33B7071BE7166DABBE7F76 /* WebInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B7DE8F9388036F49518DE3 /* WebInspector.swift */; };
+		CFDEE451E325963880ACF05E /* ToolbarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 404F00BDD16F1033B6FA1B6D /* ToolbarTests.swift */; };
+		D2C966B3571C2E674FA4567F /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		D36A162DD81B4FF0DE492C63 /* SecurityFS.swift in Sources */ = {isa = PBXBuildFile; fileRef = F301986D495CDCD1F5A56AAA /* SecurityFS.swift */; };
+		D55BB7F41F2CC8B87A0E9E9B /* libReticleInspect.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 696557C194CD3D753335A4D0 /* libReticleInspect.a */; };
+		D6F06C1863C72D7994720A8C /* SimulatorInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0C6C0CE4F5B390D1D81132 /* SimulatorInspector.swift */; };
+		DD015C1E563B8A9830AFEA1E /* libReticleMCPCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2C9B10AEB7AD6CF86DFB5726 /* libReticleMCPCore.a */; };
+		DD8836E7FEE2A1694278C604 /* SetupPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29A2D06B094BDE17E54ADCAB /* SetupPresentation.swift */; };
+		E289139426C6AC94134B8663 /* OverlayInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C8C18092086000C59FC424 /* OverlayInput.swift */; };
+		E44D8C95C4C44A3C7253A1DF /* OverlayCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5849949E903043326CDB9C2A /* OverlayCoordinator.swift */; };
+		E76569D90948F89BC583852C /* AgentHandoffTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8650D7F03FCA67B4B63E82B8 /* AgentHandoffTests.swift */; };
+		E77493E4AB7F1CBC870391DA /* PasteboardExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDC977006DE7A5B64DF9DAE /* PasteboardExporter.swift */; };
+		E886D68CAD4AEBAFF5A9A629 /* ToolbarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2F5DACCD5AEA2B69E5692A /* ToolbarPanel.swift */; };
+		EBEAFE8E8020F19DF96BFBFB /* ScreenshotImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66C609B7E8DDC6CCBA7D1AFF /* ScreenshotImport.swift */; };
+		EE52EB815ECD788156739F0B /* ScrollProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4DF0BC9ECD591B2664EA6AE /* ScrollProjection.swift */; };
+		EE54B39E9729FD50C03673A1 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4396988BA35B93E8BA252DB /* OnboardingView.swift */; };
+		EEF7200E771369E593F1A6EF /* FeedbackReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2C72333058E8731CBDA8CA /* FeedbackReview.swift */; };
+		EF5117F167889E0D3E5DD1E8 /* ScreenshotEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7117FA578B7FF2B3E422C48E /* ScreenshotEditor.swift */; };
+		F57DB1A3FBD47B1BCF617736 /* FeedbackImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F437BC3455FD01A57E0E3C3 /* FeedbackImage.swift */; };
+		F6FE7FF09B7829B70BFB397B /* MCPServerE2ETests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 041B5A3DB9D1E2FBA2327511 /* MCPServerE2ETests.swift */; };
+		FB19DA9E770B37F724927CFB /* ImagePrivacy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDAFB7D23495E2FCFB0EAD2 /* ImagePrivacy.swift */; };
+		FB4F3A7D0D309D4179611F4C /* LiveWheelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF4936CBF5F42901518A304 /* LiveWheelTests.swift */; };
+		FB92BD0C96C8F917D9CC3043 /* ClipCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B404A6AA13B74BC39D59B469 /* ClipCache.swift */; };
+		FCF211848D310B46A9F9C589 /* THIRD-PARTY-NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4F74B86FA41913BFB1D3E230 /* THIRD-PARTY-NOTICES.txt */; };
+		FD01A53464BEFAECC465A1DC /* WorkerGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289C5186AD547C22FADAD15E /* WorkerGate.swift */; };
+		FE3D698417A3165B8C8B8650 /* libReticleCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 28D69717D45584AE6996CC3E /* libReticleCore.a */; };
+		FF11B17A590474020789D7A0 /* FrameImageCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5726F07E3605F9CCE22CF55A /* FrameImageCacheTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		152E67788071A3A68F88ABF5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 014628D41F087623D1BCBD41;
+			remoteInfo = ReticleInspect;
+		};
+		1CF160A9C43C0F70C9DF2485 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		3F050368182AF1FB6DD51DF1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 014628D41F087623D1BCBD41;
+			remoteInfo = ReticleInspect;
+		};
+		4F6B3451C30919E449B52ED9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 014628D41F087623D1BCBD41;
+			remoteInfo = ReticleInspect;
+		};
+		752D1AFB10D1F09E8B235E88 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99D9738AEE98D9A2C201AA62;
+			remoteInfo = ReticleMCPCore;
+		};
+		77CED92A5A38FBFDEF96C55F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		7AC4C9E28F3F0561BABB55F7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		7B919C1C8C4843BB47E72C02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		9177D266171FB0A86A3D62D3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		9A81C351584EABB237B6CE55 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		9E35FE8D7F5C6E37D2C1FE47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 014628D41F087623D1BCBD41;
+			remoteInfo = ReticleInspect;
+		};
+		A2507831F4B7B3DB2CDAD3AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99D9738AEE98D9A2C201AA62;
+			remoteInfo = ReticleMCPCore;
+		};
+		AE4AC2CEC26477AA9C71E2BB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		D63A88A1943591C39BC60466 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+		FF1B6CFD2779EC030068114B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F631D2D77DA41E307F48D3F0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 517846BF777B06EDD6865DD7;
+			remoteInfo = ReticleCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		041B5A3DB9D1E2FBA2327511 /* MCPServerE2ETests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPServerE2ETests.swift; sourceTree = "<group>"; };
+		06AAFC78D236D216E38A272E /* PopoverComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverComposer.swift; sourceTree = "<group>"; };
+		0AC91125C12866E230DE3AC7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		124994A27D1B3D26BC3A9960 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+		1408D14BF989F0463185F8C5 /* reticle-mcp */ = {isa = PBXFileReference; includeInIndex = 0; path = "reticle-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		18C2C6EABC7248D6E0FBDEA9 /* ReticleInspectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReticleInspectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		19745E17982415A0017AD1F9 /* MCPProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPProtocol.swift; sourceTree = "<group>"; };
+		1B86B5DFB1548E668C9A4B47 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		289C5186AD547C22FADAD15E /* WorkerGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkerGate.swift; sourceTree = "<group>"; };
+		28D69717D45584AE6996CC3E /* libReticleCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libReticleCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		29A2D06B094BDE17E54ADCAB /* SetupPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupPresentation.swift; sourceTree = "<group>"; };
+		2B2F5DACCD5AEA2B69E5692A /* ToolbarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarPanel.swift; sourceTree = "<group>"; };
+		2C1FD14973F27FED7595C9AA /* OnboardingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTests.swift; sourceTree = "<group>"; };
+		2C9B10AEB7AD6CF86DFB5726 /* libReticleMCPCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libReticleMCPCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		2DD0E482F87C3E38D5BD09E4 /* reticle-mark.svg */ = {isa = PBXFileReference; path = "reticle-mark.svg"; sourceTree = "<group>"; };
+		2EC80345A6D074AB8190E3B4 /* ReticleUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReticleUpdater.swift; sourceTree = "<group>"; };
+		31681A808E9A8A543089E88B /* PinInteractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinInteractionTests.swift; sourceTree = "<group>"; };
+		331E7ACA5EDF6F661FBB2020 /* FeedbackImageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackImageTests.swift; sourceTree = "<group>"; };
+		3AAB21942F2EA005A32EC38A /* Reticle Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Reticle Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B2E3C5148D7457EF237B7C6 /* ReticleAppMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReticleAppMain.swift; sourceTree = "<group>"; };
+		3BDE95033F54CF3D413FEF06 /* ReticleTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReticleTheme.swift; sourceTree = "<group>"; };
+		3F0C6C0CE4F5B390D1D81132 /* SimulatorInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorInspector.swift; sourceTree = "<group>"; };
+		404F00BDD16F1033B6FA1B6D /* ToolbarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarTests.swift; sourceTree = "<group>"; };
+		4255ED133E11931534348707 /* SetupPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupPresentationTests.swift; sourceTree = "<group>"; };
+		440458BA1E96D45A439A8B0F /* ClipReferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipReferenceTests.swift; sourceTree = "<group>"; };
+		442068DC57642594590ABC7B /* OverlayCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayCanvasView.swift; sourceTree = "<group>"; };
+		479CDC7989D70420CAE47245 /* MCPConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPConfigurator.swift; sourceTree = "<group>"; };
+		4F74B86FA41913BFB1D3E230 /* THIRD-PARTY-NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "THIRD-PARTY-NOTICES.txt"; sourceTree = "<group>"; };
+		500E1A0534FF52B01858DEA0 /* WebAndOCRTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebAndOCRTests.swift; sourceTree = "<group>"; };
+		508528F07FE064FA769D4A2F /* AccessRestart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessRestart.swift; sourceTree = "<group>"; };
+		508552D375B9C406148E3F5F /* ScreenshotImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotImportTests.swift; sourceTree = "<group>"; };
+		51BEF3B247E0A537C39DCD4F /* MCPHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MCPHandlers.swift; sourceTree = "<group>"; };
+		5726F07E3605F9CCE22CF55A /* FrameImageCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameImageCacheTests.swift; sourceTree = "<group>"; };
+		5849949E903043326CDB9C2A /* OverlayCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayCoordinator.swift; sourceTree = "<group>"; };
+		649807A9B76DFA3D994EDDA1 /* reticle */ = {isa = PBXFileReference; includeInIndex = 0; path = reticle; sourceTree = BUILT_PRODUCTS_DIR; };
+		65634C49028ED67CD3A5AB31 /* ReticleUpdaterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReticleUpdaterTests.swift; sourceTree = "<group>"; };
+		66C609B7E8DDC6CCBA7D1AFF /* ScreenshotImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotImport.swift; sourceTree = "<group>"; };
+		67D4128C4A98A14B35EEA016 /* AnnotationDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationDraft.swift; sourceTree = "<group>"; };
+		696557C194CD3D753335A4D0 /* libReticleInspect.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libReticleInspect.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BDAFB7D23495E2FCFB0EAD2 /* ImagePrivacy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePrivacy.swift; sourceTree = "<group>"; };
+		706DDE89C0A8972C9651BAB8 /* ImagePrivacyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePrivacyTests.swift; sourceTree = "<group>"; };
+		7117FA578B7FF2B3E422C48E /* ScreenshotEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotEditor.swift; sourceTree = "<group>"; };
+		71B3BA39707F655EDEF2F730 /* AnnotationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationStore.swift; sourceTree = "<group>"; };
+		72AF33D2F77EF7BCD3CF4965 /* ScreenshotWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotWorkspace.swift; sourceTree = "<group>"; };
+		7346FF25D9F63C66C085B522 /* CanvasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasTests.swift; sourceTree = "<group>"; };
+		74E1C0F95A5CC57B81EED92A /* ReticleMCPTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReticleMCPTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A420156318272FB26A6384C /* TargetPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetPipelineTests.swift; sourceTree = "<group>"; };
+		83A1113777ACF14B32DBD46D /* TextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextExtractor.swift; sourceTree = "<group>"; };
+		8650D7F03FCA67B4B63E82B8 /* AgentHandoffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentHandoffTests.swift; sourceTree = "<group>"; };
+		890CF37CC3422A2BD3D6D84D /* ImageRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageRendererTests.swift; sourceTree = "<group>"; };
+		8C2C72333058E8731CBDA8CA /* FeedbackReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackReview.swift; sourceTree = "<group>"; };
+		8DF4936CBF5F42901518A304 /* LiveWheelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveWheelTests.swift; sourceTree = "<group>"; };
+		94B2A0800019558324F31A5A /* MarkdownExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownExporterTests.swift; sourceTree = "<group>"; };
+		97EAEFF6FAE2428E81900F93 /* ReticleCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReticleCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		99B7DE8F9388036F49518DE3 /* WebInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebInspector.swift; sourceTree = "<group>"; };
+		9A06A51F6893A699ABFE71EF /* OffscreenSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OffscreenSession.swift; sourceTree = "<group>"; };
+		9B6FAA63F090FD3EC073203D /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		9D5021973696321DDA9397AA /* SessionSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSafetyTests.swift; sourceTree = "<group>"; };
+		9F437BC3455FD01A57E0E3C3 /* FeedbackImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackImage.swift; sourceTree = "<group>"; };
+		A4396988BA35B93E8BA252DB /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		AC881CDC3B59E12B5D239777 /* ClipCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipCacheTests.swift; sourceTree = "<group>"; };
+		B1B4A78A748B008730305A8A /* FrameImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameImageCache.swift; sourceTree = "<group>"; };
+		B404A6AA13B74BC39D59B469 /* ClipCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipCache.swift; sourceTree = "<group>"; };
+		B62F7240DFD446788D99F35D /* ComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerTests.swift; sourceTree = "<group>"; };
+		C1102E07AC3F060FE8F0CE26 /* APP-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "APP-LICENSE.txt"; sourceTree = "<group>"; };
+		C6940E246AE56C0C3A5BEBA8 /* UncommittedPin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UncommittedPin.swift; sourceTree = "<group>"; };
+		C6E163E96A552211B7FAD53C /* ScreenCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCapture.swift; sourceTree = "<group>"; };
+		C9C0E0427EB6B061F2D06675 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		C9D5AAAC0436EF834DE2484C /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		CB9EE388D5A571A57C1EE792 /* OffscreenRecording.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OffscreenRecording.swift; sourceTree = "<group>"; };
+		CFF3D008F654DC1BDA1D4214 /* MarkdownExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownExporter.swift; sourceTree = "<group>"; };
+		D3CC85A1098ED7E0BDD3C843 /* ReticleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ReticleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D80C9AB690371D0876ABA3E8 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		DA411127DD373D6C7116BCB5 /* ThreadPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadPersistenceTests.swift; sourceTree = "<group>"; };
+		DFDC977006DE7A5B64DF9DAE /* PasteboardExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardExporter.swift; sourceTree = "<group>"; };
+		DFF7525CA0C052B357EC13DC /* OverlayInputAccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayInputAccessTests.swift; sourceTree = "<group>"; };
+		E0C8C18092086000C59FC424 /* OverlayInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayInput.swift; sourceTree = "<group>"; };
+		E1472024A9B6EE845717D3A7 /* TargetPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetPipeline.swift; sourceTree = "<group>"; };
+		E30ABE4044F351C181DE37E6 /* AXInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AXInspector.swift; sourceTree = "<group>"; };
+		E49B7D14CADDCC14826D45C0 /* ImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageRenderer.swift; sourceTree = "<group>"; };
+		E4DF0BC9ECD591B2664EA6AE /* ScrollProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollProjection.swift; sourceTree = "<group>"; };
+		E7E1FF43ADFAE613DDFF3BD7 /* ScreenshotEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotEditorTests.swift; sourceTree = "<group>"; };
+		ECB51B7508E2152313C8A9BF /* ScreenshotWorkspaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotWorkspaceTests.swift; sourceTree = "<group>"; };
+		EF559EF23760695ECF158496 /* ReviewPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPane.swift; sourceTree = "<group>"; };
+		F10CBC1306D19DD47EB7F577 /* StoreSecurityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreSecurityTests.swift; sourceTree = "<group>"; };
+		F301986D495CDCD1F5A56AAA /* SecurityFS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityFS.swift; sourceTree = "<group>"; };
+		FC6556ECD950C7F618A8D82C /* FeedbackReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackReviewTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		413B89ACE3C1D34E31DFF11E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05A1A83BB3465C0E7CE1EC9C /* libReticleCore.a in Frameworks */,
+				D55BB7F41F2CC8B87A0E9E9B /* libReticleInspect.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A80073FAE1BFD16AB52FD64 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C422FBE109E1068C851C78CC /* libReticleCore.a in Frameworks */,
+				CC09382370D1D3CEE7C1BAC8 /* libReticleInspect.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B05364DB1D48C5C97F985F91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2C966B3571C2E674FA4567F /* libReticleCore.a in Frameworks */,
+				DD015C1E563B8A9830AFEA1E /* libReticleMCPCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C45221BAEC004FC07B5F7B88 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE3D698417A3165B8C8B8650 /* libReticleCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D8FF6331BAAF5B1102B7C4E1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3266122DD660B72961AC1281 /* libReticleCore.a in Frameworks */,
+				3A7DD40E4CBBA36219366081 /* libReticleMCPCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DE8AB9D0071FA74C86BA1CF1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FCEECF4747FF675DFAB2886 /* libReticleCore.a in Frameworks */,
+				033AE2C6B086A6069ECB660A /* libReticleInspect.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E73F6911949C08A5B1EB2073 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A095C2BB6399BE8F5502E6A5 /* libReticleCore.a in Frameworks */,
+				A58789B896E1B64CADEE2AA8 /* libReticleInspect.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0FFD35F88B5CF487B340518A /* ReticleCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				AC881CDC3B59E12B5D239777 /* ClipCacheTests.swift */,
+				706DDE89C0A8972C9651BAB8 /* ImagePrivacyTests.swift */,
+				890CF37CC3422A2BD3D6D84D /* ImageRendererTests.swift */,
+				94B2A0800019558324F31A5A /* MarkdownExporterTests.swift */,
+				508552D375B9C406148E3F5F /* ScreenshotImportTests.swift */,
+				F10CBC1306D19DD47EB7F577 /* StoreSecurityTests.swift */,
+			);
+			name = ReticleCoreTests;
+			path = Tests/ReticleCoreTests;
+			sourceTree = "<group>";
+		};
+		1EBB6DB2C658935CF5FF0198 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				2DD0E482F87C3E38D5BD09E4 /* reticle-mark.svg */,
+			);
+			path = assets;
+			sourceTree = "<group>";
+		};
+		1FCD04A382E056A50F20F8A6 = {
+			isa = PBXGroup;
+			children = (
+				C1102E07AC3F060FE8F0CE26 /* APP-LICENSE.txt */,
+				124994A27D1B3D26BC3A9960 /* LICENSE */,
+				4F74B86FA41913BFB1D3E230 /* THIRD-PARTY-NOTICES.txt */,
+				1EBB6DB2C658935CF5FF0198 /* assets */,
+				3E687AB75861DAC80E523FC8 /* Config */,
+				47238565C2E34852185A418E /* ReticleApp */,
+				9BC00300AC10E2351F927FA3 /* ReticleCLI */,
+				31161A61CFEE2418AA03C8CE /* ReticleCore */,
+				0FFD35F88B5CF487B340518A /* ReticleCoreTests */,
+				62AA5C8E351CB90F212E95FC /* ReticleInspect */,
+				5D9F07105E8A544F4D6EC819 /* ReticleInspectTests */,
+				31C92BDF523F89CAE4A82F95 /* ReticleMCP */,
+				496E17EF230CE43C03A20C93 /* ReticleMCPCore */,
+				DCA69CA71A303E9295DAE16B /* ReticleMCPTests */,
+				FA1AF80A572EB1213FE3308D /* UI */,
+				80A33A0FA3143890F8698CA0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		31161A61CFEE2418AA03C8CE /* ReticleCore */ = {
+			isa = PBXGroup;
+			children = (
+				71B3BA39707F655EDEF2F730 /* AnnotationStore.swift */,
+				B404A6AA13B74BC39D59B469 /* ClipCache.swift */,
+				6BDAFB7D23495E2FCFB0EAD2 /* ImagePrivacy.swift */,
+				E49B7D14CADDCC14826D45C0 /* ImageRenderer.swift */,
+				CFF3D008F654DC1BDA1D4214 /* MarkdownExporter.swift */,
+				0AC91125C12866E230DE3AC7 /* Models.swift */,
+				66C609B7E8DDC6CCBA7D1AFF /* ScreenshotImport.swift */,
+				F301986D495CDCD1F5A56AAA /* SecurityFS.swift */,
+			);
+			name = ReticleCore;
+			path = Sources/ReticleCore;
+			sourceTree = "<group>";
+		};
+		31C92BDF523F89CAE4A82F95 /* ReticleMCP */ = {
+			isa = PBXGroup;
+			children = (
+				D80C9AB690371D0876ABA3E8 /* main.swift */,
+			);
+			name = ReticleMCP;
+			path = Sources/ReticleMCP;
+			sourceTree = "<group>";
+		};
+		3E687AB75861DAC80E523FC8 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				C9C0E0427EB6B061F2D06675 /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		47238565C2E34852185A418E /* ReticleApp */ = {
+			isa = PBXGroup;
+			children = (
+				508528F07FE064FA769D4A2F /* AccessRestart.swift */,
+				67D4128C4A98A14B35EEA016 /* AnnotationDraft.swift */,
+				9F437BC3455FD01A57E0E3C3 /* FeedbackImage.swift */,
+				8C2C72333058E8731CBDA8CA /* FeedbackReview.swift */,
+				B1B4A78A748B008730305A8A /* FrameImageCache.swift */,
+				1B86B5DFB1548E668C9A4B47 /* HotkeyManager.swift */,
+				A4396988BA35B93E8BA252DB /* OnboardingView.swift */,
+				442068DC57642594590ABC7B /* OverlayCanvasView.swift */,
+				5849949E903043326CDB9C2A /* OverlayCoordinator.swift */,
+				E0C8C18092086000C59FC424 /* OverlayInput.swift */,
+				DFDC977006DE7A5B64DF9DAE /* PasteboardExporter.swift */,
+				06AAFC78D236D216E38A272E /* PopoverComposer.swift */,
+				3B2E3C5148D7457EF237B7C6 /* ReticleAppMain.swift */,
+				3BDE95033F54CF3D413FEF06 /* ReticleTheme.swift */,
+				2EC80345A6D074AB8190E3B4 /* ReticleUpdater.swift */,
+				EF559EF23760695ECF158496 /* ReviewPane.swift */,
+				7117FA578B7FF2B3E422C48E /* ScreenshotEditor.swift */,
+				72AF33D2F77EF7BCD3CF4965 /* ScreenshotWorkspace.swift */,
+				29A2D06B094BDE17E54ADCAB /* SetupPresentation.swift */,
+				2B2F5DACCD5AEA2B69E5692A /* ToolbarPanel.swift */,
+				C6940E246AE56C0C3A5BEBA8 /* UncommittedPin.swift */,
+			);
+			name = ReticleApp;
+			path = Sources/ReticleApp;
+			sourceTree = "<group>";
+		};
+		496E17EF230CE43C03A20C93 /* ReticleMCPCore */ = {
+			isa = PBXGroup;
+			children = (
+				51BEF3B247E0A537C39DCD4F /* MCPHandlers.swift */,
+				19745E17982415A0017AD1F9 /* MCPProtocol.swift */,
+			);
+			name = ReticleMCPCore;
+			path = Sources/ReticleMCPCore;
+			sourceTree = "<group>";
+		};
+		5D9F07105E8A544F4D6EC819 /* ReticleInspectTests */ = {
+			isa = PBXGroup;
+			children = (
+				7A420156318272FB26A6384C /* TargetPipelineTests.swift */,
+				500E1A0534FF52B01858DEA0 /* WebAndOCRTests.swift */,
+				289C5186AD547C22FADAD15E /* WorkerGate.swift */,
+			);
+			name = ReticleInspectTests;
+			path = Tests/ReticleInspectTests;
+			sourceTree = "<group>";
+		};
+		62AA5C8E351CB90F212E95FC /* ReticleInspect */ = {
+			isa = PBXGroup;
+			children = (
+				E30ABE4044F351C181DE37E6 /* AXInspector.swift */,
+				9B6FAA63F090FD3EC073203D /* PermissionManager.swift */,
+				C6E163E96A552211B7FAD53C /* ScreenCapture.swift */,
+				E4DF0BC9ECD591B2664EA6AE /* ScrollProjection.swift */,
+				3F0C6C0CE4F5B390D1D81132 /* SimulatorInspector.swift */,
+				E1472024A9B6EE845717D3A7 /* TargetPipeline.swift */,
+				83A1113777ACF14B32DBD46D /* TextExtractor.swift */,
+				99B7DE8F9388036F49518DE3 /* WebInspector.swift */,
+			);
+			name = ReticleInspect;
+			path = Sources/ReticleInspect;
+			sourceTree = "<group>";
+		};
+		80A33A0FA3143890F8698CA0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				28D69717D45584AE6996CC3E /* libReticleCore.a */,
+				696557C194CD3D753335A4D0 /* libReticleInspect.a */,
+				2C9B10AEB7AD6CF86DFB5726 /* libReticleMCPCore.a */,
+				649807A9B76DFA3D994EDDA1 /* reticle */,
+				3AAB21942F2EA005A32EC38A /* Reticle Dev.app */,
+				1408D14BF989F0463185F8C5 /* reticle-mcp */,
+				97EAEFF6FAE2428E81900F93 /* ReticleCoreTests.xctest */,
+				18C2C6EABC7248D6E0FBDEA9 /* ReticleInspectTests.xctest */,
+				74E1C0F95A5CC57B81EED92A /* ReticleMCPTests.xctest */,
+				D3CC85A1098ED7E0BDD3C843 /* ReticleUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9BC00300AC10E2351F927FA3 /* ReticleCLI */ = {
+			isa = PBXGroup;
+			children = (
+				C9D5AAAC0436EF834DE2484C /* main.swift */,
+				479CDC7989D70420CAE47245 /* MCPConfigurator.swift */,
+			);
+			name = ReticleCLI;
+			path = Sources/ReticleCLI;
+			sourceTree = "<group>";
+		};
+		DCA69CA71A303E9295DAE16B /* ReticleMCPTests */ = {
+			isa = PBXGroup;
+			children = (
+				041B5A3DB9D1E2FBA2327511 /* MCPServerE2ETests.swift */,
+			);
+			name = ReticleMCPTests;
+			path = Tests/ReticleMCPTests;
+			sourceTree = "<group>";
+		};
+		FA1AF80A572EB1213FE3308D /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8650D7F03FCA67B4B63E82B8 /* AgentHandoffTests.swift */,
+				7346FF25D9F63C66C085B522 /* CanvasTests.swift */,
+				440458BA1E96D45A439A8B0F /* ClipReferenceTests.swift */,
+				B62F7240DFD446788D99F35D /* ComposerTests.swift */,
+				331E7ACA5EDF6F661FBB2020 /* FeedbackImageTests.swift */,
+				FC6556ECD950C7F618A8D82C /* FeedbackReviewTests.swift */,
+				5726F07E3605F9CCE22CF55A /* FrameImageCacheTests.swift */,
+				8DF4936CBF5F42901518A304 /* LiveWheelTests.swift */,
+				CB9EE388D5A571A57C1EE792 /* OffscreenRecording.swift */,
+				9A06A51F6893A699ABFE71EF /* OffscreenSession.swift */,
+				2C1FD14973F27FED7595C9AA /* OnboardingTests.swift */,
+				DFF7525CA0C052B357EC13DC /* OverlayInputAccessTests.swift */,
+				31681A808E9A8A543089E88B /* PinInteractionTests.swift */,
+				65634C49028ED67CD3A5AB31 /* ReticleUpdaterTests.swift */,
+				E7E1FF43ADFAE613DDFF3BD7 /* ScreenshotEditorTests.swift */,
+				ECB51B7508E2152313C8A9BF /* ScreenshotWorkspaceTests.swift */,
+				9D5021973696321DDA9397AA /* SessionSafetyTests.swift */,
+				4255ED133E11931534348707 /* SetupPresentationTests.swift */,
+				DA411127DD373D6C7116BCB5 /* ThreadPersistenceTests.swift */,
+				404F00BDD16F1033B6FA1B6D /* ToolbarTests.swift */,
+			);
+			name = UI;
+			path = Tests/UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		014628D41F087623D1BCBD41 /* ReticleInspect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE50AFB7FFB3214D6D1D058E /* Build configuration list for PBXNativeTarget "ReticleInspect" */;
+			buildPhases = (
+				BA5653C52EC0354D765A94B5 /* Sources */,
+				0AAB699E746EA5E3CBB4700D /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				981865AFF39894DFEA5FDBDA /* PBXTargetDependency */,
+			);
+			name = ReticleInspect;
+			packageProductDependencies = (
+			);
+			productName = ReticleInspect;
+			productReference = 696557C194CD3D753335A4D0 /* libReticleInspect.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		14D337AAD1FBC6E574AF9E31 /* ReticleCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDBDFB679D6760C2B8DC1B64 /* Build configuration list for PBXNativeTarget "ReticleCoreTests" */;
+			buildPhases = (
+				8FA1161BD3B29CBFF20EB6FA /* Sources */,
+				C45221BAEC004FC07B5F7B88 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0423506253F522977291F75 /* PBXTargetDependency */,
+			);
+			name = ReticleCoreTests;
+			packageProductDependencies = (
+			);
+			productName = ReticleCoreTests;
+			productReference = 97EAEFF6FAE2428E81900F93 /* ReticleCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		1CBEDFDC0DD0FBF6D592EABC /* reticle-mcp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F6C28395A13F4A3E426B708 /* Build configuration list for PBXNativeTarget "reticle-mcp" */;
+			buildPhases = (
+				A51537DD08C2A6B42DFC52F2 /* Sources */,
+				D8FF6331BAAF5B1102B7C4E1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EFA2DA960CE72D3828010F03 /* PBXTargetDependency */,
+				82C4EADEB15B8FC58AA70D1C /* PBXTargetDependency */,
+			);
+			name = "reticle-mcp";
+			packageProductDependencies = (
+			);
+			productName = "reticle-mcp";
+			productReference = 1408D14BF989F0463185F8C5 /* reticle-mcp */;
+			productType = "com.apple.product-type.tool";
+		};
+		29EDF3C8DDBFA3C360352794 /* ReticleInspectTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A409B82A4F8B7D5A9124B3CE /* Build configuration list for PBXNativeTarget "ReticleInspectTests" */;
+			buildPhases = (
+				63265D532F2CB4ED132F356A /* Sources */,
+				8A80073FAE1BFD16AB52FD64 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2F34679941D3273C43F78DE9 /* PBXTargetDependency */,
+				1957A0CDC9A89460570601AB /* PBXTargetDependency */,
+			);
+			name = ReticleInspectTests;
+			packageProductDependencies = (
+			);
+			productName = ReticleInspectTests;
+			productReference = 18C2C6EABC7248D6E0FBDEA9 /* ReticleInspectTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		370EBF67FC03FA9CDBA2D14A /* ReticleMCPTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5348515D6095A6DCF69AB69B /* Build configuration list for PBXNativeTarget "ReticleMCPTests" */;
+			buildPhases = (
+				13332897F361F2C859C871E9 /* Sources */,
+				B05364DB1D48C5C97F985F91 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				217C4501E479E831781101DF /* PBXTargetDependency */,
+				B6ABD5EB40616EFA895F5059 /* PBXTargetDependency */,
+			);
+			name = ReticleMCPTests;
+			packageProductDependencies = (
+			);
+			productName = ReticleMCPTests;
+			productReference = 74E1C0F95A5CC57B81EED92A /* ReticleMCPTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		517846BF777B06EDD6865DD7 /* ReticleCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6694D99A443316A8A3EFD216 /* Build configuration list for PBXNativeTarget "ReticleCore" */;
+			buildPhases = (
+				25F94598A280338D0D3EB21F /* Sources */,
+				B05554C079D2ACCDDA36175C /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ReticleCore;
+			packageProductDependencies = (
+			);
+			productName = ReticleCore;
+			productReference = 28D69717D45584AE6996CC3E /* libReticleCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		99D9738AEE98D9A2C201AA62 /* ReticleMCPCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 825252B45CD6DA24CEE03188 /* Build configuration list for PBXNativeTarget "ReticleMCPCore" */;
+			buildPhases = (
+				99DFDA13B06E8E1FAFD57A3B /* Sources */,
+				37B60DCD84CF1A969DC98AAB /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D35BD12D193E79E7AA20338E /* PBXTargetDependency */,
+			);
+			name = ReticleMCPCore;
+			packageProductDependencies = (
+			);
+			productName = ReticleMCPCore;
+			productReference = 2C9B10AEB7AD6CF86DFB5726 /* libReticleMCPCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		ADAA802134A52A178BDEDBC0 /* Reticle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8CAE73E423012F7E09ED085 /* Build configuration list for PBXNativeTarget "Reticle" */;
+			buildPhases = (
+				7D4EF8B23E0CF09D836107F6 /* Sources */,
+				F1C3C6D3DFF1ADA7E4CD1E77 /* Generate AppIcon.icns */,
+				9102F7FC2C619224BD5FFBB5 /* Resources */,
+				413B89ACE3C1D34E31DFF11E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D74FDAA90E14C9A8C32ECCD1 /* PBXTargetDependency */,
+				048FE7BD590B5FB1FEB291D9 /* PBXTargetDependency */,
+			);
+			name = Reticle;
+			packageProductDependencies = (
+			);
+			productName = Reticle;
+			productReference = 3AAB21942F2EA005A32EC38A /* Reticle Dev.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CCD212EAC83DA0533F64A287 /* reticle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6872B5502EF7E09BE8965D1 /* Build configuration list for PBXNativeTarget "reticle" */;
+			buildPhases = (
+				DF7DC815CAB5BB5135748031 /* Sources */,
+				E73F6911949C08A5B1EB2073 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				12CD3B1CF4DF4F904803AE89 /* PBXTargetDependency */,
+				8B9516F163CA6D37045902A2 /* PBXTargetDependency */,
+			);
+			name = reticle;
+			packageProductDependencies = (
+			);
+			productName = reticle;
+			productReference = 649807A9B76DFA3D994EDDA1 /* reticle */;
+			productType = "com.apple.product-type.tool";
+		};
+		E61D90B3A91D8BEEADA50E0D /* ReticleUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8A22BB37AC5EC9B8663638B /* Build configuration list for PBXNativeTarget "ReticleUITests" */;
+			buildPhases = (
+				9E2950F969F22D6AB26AF570 /* Sources */,
+				DE8AB9D0071FA74C86BA1CF1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				227E78E391E8A21D08CBF1BA /* PBXTargetDependency */,
+				21C900E61A9EA2DA8F88B242 /* PBXTargetDependency */,
+			);
+			name = ReticleUITests;
+			packageProductDependencies = (
+			);
+			productName = ReticleUITests;
+			productReference = D3CC85A1098ED7E0BDD3C843 /* ReticleUITests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F631D2D77DA41E307F48D3F0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					014628D41F087623D1BCBD41 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					14D337AAD1FBC6E574AF9E31 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					1CBEDFDC0DD0FBF6D592EABC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					29EDF3C8DDBFA3C360352794 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					370EBF67FC03FA9CDBA2D14A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					517846BF777B06EDD6865DD7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					99D9738AEE98D9A2C201AA62 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					ADAA802134A52A178BDEDBC0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					CCD212EAC83DA0533F64A287 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E61D90B3A91D8BEEADA50E0D = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 83757EAD81D44076748D9783 /* Build configuration list for PBXProject "Reticle" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1FCD04A382E056A50F20F8A6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 80A33A0FA3143890F8698CA0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ADAA802134A52A178BDEDBC0 /* Reticle */,
+				517846BF777B06EDD6865DD7 /* ReticleCore */,
+				14D337AAD1FBC6E574AF9E31 /* ReticleCoreTests */,
+				014628D41F087623D1BCBD41 /* ReticleInspect */,
+				29EDF3C8DDBFA3C360352794 /* ReticleInspectTests */,
+				99D9738AEE98D9A2C201AA62 /* ReticleMCPCore */,
+				370EBF67FC03FA9CDBA2D14A /* ReticleMCPTests */,
+				E61D90B3A91D8BEEADA50E0D /* ReticleUITests */,
+				CCD212EAC83DA0533F64A287 /* reticle */,
+				1CBEDFDC0DD0FBF6D592EABC /* reticle-mcp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9102F7FC2C619224BD5FFBB5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C02A4DB25D3E8A2F15890CD1 /* APP-LICENSE.txt in Resources */,
+				BDCED42E2EEC6380F2F202B8 /* LICENSE in Resources */,
+				FCF211848D310B46A9F9C589 /* THIRD-PARTY-NOTICES.txt in Resources */,
+				3AD561F97A3E824743B3F3A3 /* reticle-mark.svg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0AAB699E746EA5E3CBB4700D /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+		37B60DCD84CF1A969DC98AAB /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+		B05554C079D2ACCDDA36175C /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+		F1C3C6D3DFF1ADA7E4CD1E77 /* Generate AppIcon.icns */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/generate-icon.sh",
+			);
+			name = "Generate AppIcon.icns";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/generate-icon.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/AppIcon.icns\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13332897F361F2C859C871E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6FE7FF09B7829B70BFB397B /* MCPServerE2ETests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		25F94598A280338D0D3EB21F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6817D396CE07F58CB43668EC /* AnnotationStore.swift in Sources */,
+				FB92BD0C96C8F917D9CC3043 /* ClipCache.swift in Sources */,
+				FB19DA9E770B37F724927CFB /* ImagePrivacy.swift in Sources */,
+				0FA0DA50DB17AE83E10DD518 /* ImageRenderer.swift in Sources */,
+				201F1423C185F3DF80B79369 /* MarkdownExporter.swift in Sources */,
+				2F9DF6759CCBB053D74131CD /* Models.swift in Sources */,
+				EBEAFE8E8020F19DF96BFBFB /* ScreenshotImport.swift in Sources */,
+				D36A162DD81B4FF0DE492C63 /* SecurityFS.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		63265D532F2CB4ED132F356A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				142257A36C5243161A2A4AE1 /* TargetPipelineTests.swift in Sources */,
+				AFD0ED51403F911365BBF03A /* WebAndOCRTests.swift in Sources */,
+				FD01A53464BEFAECC465A1DC /* WorkerGate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D4EF8B23E0CF09D836107F6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				230CA9D417AB03CB6D500C6E /* AccessRestart.swift in Sources */,
+				ACBF14A4CF7130B12540B227 /* AnnotationDraft.swift in Sources */,
+				F57DB1A3FBD47B1BCF617736 /* FeedbackImage.swift in Sources */,
+				38A4936770FF026EFCF9CBAC /* FeedbackReview.swift in Sources */,
+				A64C0AFB53403D78456EBBBE /* FrameImageCache.swift in Sources */,
+				A4BF53E17C87A43CB7860D16 /* HotkeyManager.swift in Sources */,
+				EE54B39E9729FD50C03673A1 /* OnboardingView.swift in Sources */,
+				33735AF5AAB161880FCBDB14 /* OverlayCanvasView.swift in Sources */,
+				E44D8C95C4C44A3C7253A1DF /* OverlayCoordinator.swift in Sources */,
+				E289139426C6AC94134B8663 /* OverlayInput.swift in Sources */,
+				E77493E4AB7F1CBC870391DA /* PasteboardExporter.swift in Sources */,
+				B6C87FF1F7B7E611D12C2CD6 /* PopoverComposer.swift in Sources */,
+				C39EEC85010CDDB962961734 /* ReticleAppMain.swift in Sources */,
+				3FF37CE7EE625F938501E0FE /* ReticleTheme.swift in Sources */,
+				3597C78B74B9A0634C0D2379 /* ReticleUpdater.swift in Sources */,
+				3F30C7E3DCE35ECF6E57A413 /* ReviewPane.swift in Sources */,
+				98A600A355996FCEC4B6D54A /* ScreenshotEditor.swift in Sources */,
+				CCF47CDA3EA0B9BB0B5DC4F8 /* ScreenshotWorkspace.swift in Sources */,
+				1636F92EA2378A7F83D19A35 /* SetupPresentation.swift in Sources */,
+				C20F573F42E6BDF9FA5C843A /* ToolbarPanel.swift in Sources */,
+				B44C962FEC758515A1ACE82C /* UncommittedPin.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FA1161BD3B29CBFF20EB6FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D2A529873491BF467E4E937 /* ClipCacheTests.swift in Sources */,
+				50F5C84EB39DDA60E91258CB /* ImagePrivacyTests.swift in Sources */,
+				791C43A78B4919F21D545B32 /* ImageRendererTests.swift in Sources */,
+				6C9232725AD082F3A212739B /* MarkdownExporterTests.swift in Sources */,
+				0944D85076B4E60F5CC470C4 /* ScreenshotImportTests.swift in Sources */,
+				87FEC6A254C8C478CC40605C /* StoreSecurityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99DFDA13B06E8E1FAFD57A3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9E572A52597BFFA60C46268 /* MCPHandlers.swift in Sources */,
+				0A0FE5B86A9DB0BB1AA777D9 /* MCPProtocol.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E2950F969F22D6AB26AF570 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07450CEE1B87D82CCCC2D11E /* AccessRestart.swift in Sources */,
+				E76569D90948F89BC583852C /* AgentHandoffTests.swift in Sources */,
+				83AE81B0A7E08E24E815A84D /* AnnotationDraft.swift in Sources */,
+				860E28DD7B4DAF48B1335356 /* CanvasTests.swift in Sources */,
+				830776164CA5E556D7865B7D /* ClipReferenceTests.swift in Sources */,
+				8B2EEDEE87036A557951F512 /* ComposerTests.swift in Sources */,
+				793E34E3732852C893D6D700 /* FeedbackImage.swift in Sources */,
+				CA6B5EDFF197429426ADAA4F /* FeedbackImageTests.swift in Sources */,
+				EEF7200E771369E593F1A6EF /* FeedbackReview.swift in Sources */,
+				5496ECA8447D51890FCEEDFD /* FeedbackReviewTests.swift in Sources */,
+				322E8A2A4F7E077AF4001F9B /* FrameImageCache.swift in Sources */,
+				FF11B17A590474020789D7A0 /* FrameImageCacheTests.swift in Sources */,
+				C7A04D258AB459CC3F241D10 /* HotkeyManager.swift in Sources */,
+				FB4F3A7D0D309D4179611F4C /* LiveWheelTests.swift in Sources */,
+				3DD44E6AFA3BB69B07E7741D /* OffscreenRecording.swift in Sources */,
+				878C5B60DE705B23D4C22C27 /* OffscreenSession.swift in Sources */,
+				742BCCC5C4DA731DBBB8B46A /* OnboardingTests.swift in Sources */,
+				5E2F6B5C7EDB2BBAA1E1C834 /* OnboardingView.swift in Sources */,
+				924C9ACBF225777A939206B1 /* OverlayCanvasView.swift in Sources */,
+				96EBCF018633B99C5247E0D3 /* OverlayCoordinator.swift in Sources */,
+				2D6670C10C0DF2B22BF93E56 /* OverlayInput.swift in Sources */,
+				60F52A10F167B85ED3E4D3BA /* OverlayInputAccessTests.swift in Sources */,
+				2388673CE5C7372AB9204B4C /* PasteboardExporter.swift in Sources */,
+				A7FD084C135E5FEEDE6AC742 /* PinInteractionTests.swift in Sources */,
+				6D982DAB6453C5B7EA4D0BBA /* PopoverComposer.swift in Sources */,
+				ACCC283F4088823BC408DF62 /* ReticleTheme.swift in Sources */,
+				12BB7F124A880D3105372A72 /* ReticleUpdater.swift in Sources */,
+				369A84961776726FECA741E1 /* ReticleUpdaterTests.swift in Sources */,
+				BCE54AAD8F8A2EBBA90D1E15 /* ReviewPane.swift in Sources */,
+				EF5117F167889E0D3E5DD1E8 /* ScreenshotEditor.swift in Sources */,
+				8F6D4ABE2A7AA70FCF7B55F5 /* ScreenshotEditorTests.swift in Sources */,
+				014DCF68F51A9E731ED62032 /* ScreenshotWorkspace.swift in Sources */,
+				66298A3A8824A8473D0EAB32 /* ScreenshotWorkspaceTests.swift in Sources */,
+				C86511E050E351D7C02AAF8E /* SessionSafetyTests.swift in Sources */,
+				DD8836E7FEE2A1694278C604 /* SetupPresentation.swift in Sources */,
+				6CFC7A82B92B7CE9FFB735D5 /* SetupPresentationTests.swift in Sources */,
+				4FA8B955AABC9A9A2C94395C /* ThreadPersistenceTests.swift in Sources */,
+				E886D68CAD4AEBAFF5A9A629 /* ToolbarPanel.swift in Sources */,
+				CFDEE451E325963880ACF05E /* ToolbarTests.swift in Sources */,
+				1A5B19ADF1C1B2F8A6D6ED95 /* UncommittedPin.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A51537DD08C2A6B42DFC52F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				210801467DA6C5627645FDC1 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA5653C52EC0354D765A94B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C79E1C1CBB640727C15AB3AA /* AXInspector.swift in Sources */,
+				6AC866AAA624A1376EC6531A /* PermissionManager.swift in Sources */,
+				9268DF7753431F4221A52736 /* ScreenCapture.swift in Sources */,
+				EE52EB815ECD788156739F0B /* ScrollProjection.swift in Sources */,
+				D6F06C1863C72D7994720A8C /* SimulatorInspector.swift in Sources */,
+				4EE3010750BA49043663D823 /* TargetPipeline.swift in Sources */,
+				54F3921ED443BB7830A1DA10 /* TextExtractor.swift in Sources */,
+				CE33B7071BE7166DABBE7F76 /* WebInspector.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF7DC815CAB5BB5135748031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C79796BEA5FAE7E5CF553DFE /* MCPConfigurator.swift in Sources */,
+				59560DE2D0D32662C0426575 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		048FE7BD590B5FB1FEB291D9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 014628D41F087623D1BCBD41 /* ReticleInspect */;
+			targetProxy = 4F6B3451C30919E449B52ED9 /* PBXContainerItemProxy */;
+		};
+		12CD3B1CF4DF4F904803AE89 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 9177D266171FB0A86A3D62D3 /* PBXContainerItemProxy */;
+		};
+		1957A0CDC9A89460570601AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 014628D41F087623D1BCBD41 /* ReticleInspect */;
+			targetProxy = 152E67788071A3A68F88ABF5 /* PBXContainerItemProxy */;
+		};
+		217C4501E479E831781101DF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 77CED92A5A38FBFDEF96C55F /* PBXContainerItemProxy */;
+		};
+		21C900E61A9EA2DA8F88B242 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 014628D41F087623D1BCBD41 /* ReticleInspect */;
+			targetProxy = 3F050368182AF1FB6DD51DF1 /* PBXContainerItemProxy */;
+		};
+		227E78E391E8A21D08CBF1BA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = D63A88A1943591C39BC60466 /* PBXContainerItemProxy */;
+		};
+		2F34679941D3273C43F78DE9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 1CF160A9C43C0F70C9DF2485 /* PBXContainerItemProxy */;
+		};
+		82C4EADEB15B8FC58AA70D1C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99D9738AEE98D9A2C201AA62 /* ReticleMCPCore */;
+			targetProxy = 752D1AFB10D1F09E8B235E88 /* PBXContainerItemProxy */;
+		};
+		8B9516F163CA6D37045902A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 014628D41F087623D1BCBD41 /* ReticleInspect */;
+			targetProxy = 9E35FE8D7F5C6E37D2C1FE47 /* PBXContainerItemProxy */;
+		};
+		981865AFF39894DFEA5FDBDA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = FF1B6CFD2779EC030068114B /* PBXContainerItemProxy */;
+		};
+		B6ABD5EB40616EFA895F5059 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99D9738AEE98D9A2C201AA62 /* ReticleMCPCore */;
+			targetProxy = A2507831F4B7B3DB2CDAD3AC /* PBXContainerItemProxy */;
+		};
+		C0423506253F522977291F75 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 9A81C351584EABB237B6CE55 /* PBXContainerItemProxy */;
+		};
+		D35BD12D193E79E7AA20338E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 7AC4C9E28F3F0561BABB55F7 /* PBXContainerItemProxy */;
+		};
+		D74FDAA90E14C9A8C32ECCD1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = 7B919C1C8C4843BB47E72C02 /* PBXContainerItemProxy */;
+		};
+		EFA2DA960CE72D3828010F03 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 517846BF777B06EDD6865DD7 /* ReticleCore */;
+			targetProxy = AE4AC2CEC26477AA9C71E2BB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1752CFE3229F733FBABA67FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleCore;
+				PRODUCT_MODULE_NAME = ReticleCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		2E62A3ADD782E27A23109C35 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleMCPCore;
+				PRODUCT_MODULE_NAME = ReticleMCPCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		36F1647DF8C5FDC78B0200BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.reticle.reticle-mcp";
+				PRODUCT_MODULE_NAME = ReticleMCP;
+				PRODUCT_NAME = "reticle-mcp";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		38946DD97F1877738509B7CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleCoreTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		3FF90B0E85B14D8496927980 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C9C0E0427EB6B061F2D06675 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.10;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		4CDEA5E960F31B4A3CC0D89E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Reticle.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = ReticleApp;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.Reticle.development;
+				PRODUCT_MODULE_NAME = ReticleApp;
+				PRODUCT_NAME = "Reticle Dev";
+				RETICLE_URL_NAME = dev.reticle.url.development;
+				RETICLE_URL_SCHEME = "reticle-dev";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		4E899C9553775E7E8603D801 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleInspect;
+				PRODUCT_MODULE_NAME = ReticleInspect;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		5A230A5D8053881F59AA5FEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleCore;
+				PRODUCT_MODULE_NAME = ReticleCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		5A7F5F1194D425B9CC1FE8A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleMCPTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		61D11336659A9EB0D52548E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.reticle;
+				PRODUCT_MODULE_NAME = ReticleCLI;
+				PRODUCT_NAME = reticle;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		6B2DEA25DD99577BE09F14A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleInspect;
+				PRODUCT_MODULE_NAME = ReticleInspect;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		7B80F6E2AFB0491D49696DA3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Reticle.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				EXECUTABLE_NAME = ReticleApp;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.Reticle.development;
+				PRODUCT_MODULE_NAME = ReticleApp;
+				PRODUCT_NAME = "Reticle Dev";
+				RETICLE_URL_NAME = dev.reticle.url.development;
+				RETICLE_URL_SCHEME = "reticle-dev";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		886FB0D48FCBC37603EE1965 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleInspectTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		8C0B6D6D53ABA1E61546092A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.reticle.reticle-mcp";
+				PRODUCT_MODULE_NAME = ReticleMCP;
+				PRODUCT_NAME = "reticle-mcp";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A4B46AFEE0EAB921B3C2D0C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleUITests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A9762ADA87BCD962D568158D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleMCPTests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B7296E05B6B37249E71CA926 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleInspectTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CACFD20DD97A984B7221F42A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleMCPCore;
+				PRODUCT_MODULE_NAME = ReticleMCPCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		D46B51F33F0A3F1E3516C417 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleUITests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E9EE7ED5F946B338F34877E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.ReticleCoreTests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F250B03F9F0BD157AED514BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C9C0E0427EB6B061F2D06675 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 12;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.10;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		FD1EAAD3457821600B01603A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.reticle.reticle;
+				PRODUCT_MODULE_NAME = ReticleCLI;
+				PRODUCT_NAME = reticle;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F6C28395A13F4A3E426B708 /* Build configuration list for PBXNativeTarget "reticle-mcp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36F1647DF8C5FDC78B0200BB /* Debug */,
+				8C0B6D6D53ABA1E61546092A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5348515D6095A6DCF69AB69B /* Build configuration list for PBXNativeTarget "ReticleMCPTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9762ADA87BCD962D568158D /* Debug */,
+				5A7F5F1194D425B9CC1FE8A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6694D99A443316A8A3EFD216 /* Build configuration list for PBXNativeTarget "ReticleCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1752CFE3229F733FBABA67FC /* Debug */,
+				5A230A5D8053881F59AA5FEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		825252B45CD6DA24CEE03188 /* Build configuration list for PBXNativeTarget "ReticleMCPCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CACFD20DD97A984B7221F42A /* Debug */,
+				2E62A3ADD782E27A23109C35 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		83757EAD81D44076748D9783 /* Build configuration list for PBXProject "Reticle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F250B03F9F0BD157AED514BD /* Debug */,
+				3FF90B0E85B14D8496927980 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A409B82A4F8B7D5A9124B3CE /* Build configuration list for PBXNativeTarget "ReticleInspectTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				886FB0D48FCBC37603EE1965 /* Debug */,
+				B7296E05B6B37249E71CA926 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B8A22BB37AC5EC9B8663638B /* Build configuration list for PBXNativeTarget "ReticleUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D46B51F33F0A3F1E3516C417 /* Debug */,
+				A4B46AFEE0EAB921B3C2D0C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E8CAE73E423012F7E09ED085 /* Build configuration list for PBXNativeTarget "Reticle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B80F6E2AFB0491D49696DA3 /* Debug */,
+				4CDEA5E960F31B4A3CC0D89E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EDBDFB679D6760C2B8DC1B64 /* Build configuration list for PBXNativeTarget "ReticleCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				38946DD97F1877738509B7CF /* Debug */,
+				E9EE7ED5F946B338F34877E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE50AFB7FFB3214D6D1D058E /* Build configuration list for PBXNativeTarget "ReticleInspect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E899C9553775E7E8603D801 /* Debug */,
+				6B2DEA25DD99577BE09F14A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F6872B5502EF7E09BE8965D1 /* Build configuration list for PBXNativeTarget "reticle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD1EAAD3457821600B01603A /* Debug */,
+				61D11336659A9EB0D52548E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F631D2D77DA41E307F48D3F0 /* Project object */;
+}

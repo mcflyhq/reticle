@@ -1,0 +1,8 @@
+// Default "Sign to Run Locally" so fresh clones build immediately without an Apple team.
+// Copy Config/Local.xcconfig.example to Config/Local.xcconfig and set DEVELOPMENT_TEAM
+// for Automatic Apple Development signing (keeps Screen Recording & Accessibility TCC
+// permissions stable across rebuilds).
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

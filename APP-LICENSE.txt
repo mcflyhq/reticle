@@ -1,0 +1,53 @@
+Reticle Software License
+Version 2.0
+
+Reticle is free to use for any project.
+
+Use on your Mac
+
+Bacon Labs SA grants you a nonexclusive, perpetual, royalty-free license
+to install and run the unmodified Reticle app, CLI, local MCP server and
+bundled helpers on Macs you own or control. You may use them at home and
+at work, including for client projects. No account or activation is
+required. This license covers versions distributed under these terms.
+
+Your work
+
+You keep your rights in your notes, annotations and other work. You may
+share exports with others, including coding agents. You remain responsible
+for rights in material you capture or share. Recipients need no Reticle
+license to view exported files.
+
+Sharing Reticle
+
+Share https://usereticle.app/ so others can get the current version.
+You may make backups, use the documented interfaces and copy or share
+the commands needed to install and run Reticle. Keep applicable notices
+with permitted copies.
+
+Code and artwork
+
+Reticle is proprietary. Reusing its proprietary source code, scripts,
+artwork or documentation in another project requires written permission
+from the relevant rights holders. The same applies to modifying,
+republishing, redistributing, sublicensing, renting out or offering
+Reticle as a hosted service, except as expressly permitted here.
+
+Bacon Labs SA and the respective rights holders reserve all rights in
+their materials that they have not granted. These terms do not restrict
+independently written software or claim ownership of ideas or methods.
+
+Rights that remain yours
+
+Earlier grants, including MIT licenses, and separate third-party licenses
+continue to govern the materials they cover. See THIRD-PARTY-NOTICES.txt
+in your package. You retain any rights already granted with your copy.
+
+Nothing here limits mandatory legal rights, including any applicable
+rights to make backups, study or test software, correct errors, obtain
+information for interoperability, transfer a copy or seek remedies.
+
+Contact
+
+Bacon Labs SA, Route des Jeunes 105 A, 1212 Grand-Lancy, Switzerland
+hello@baconlabs.xyz

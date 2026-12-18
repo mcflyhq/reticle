@@ -1,0 +1,237 @@
+name: Reticle
+options:
+  bundleIdPrefix: dev.reticle
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: false
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "0.1.10"
+    CURRENT_PROJECT_VERSION: 12
+  configs:
+    Debug:
+      ENABLE_TESTABILITY: YES
+schemes:
+  Reticle:
+    build:
+      targets:
+        Reticle: all
+        ReticleCoreTests: [test]
+        ReticleInspectTests: [test]
+        ReticleMCPTests: [test]
+        ReticleUITests: [test]
+        reticle-mcp: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ReticleCoreTests
+        - ReticleInspectTests
+        - ReticleMCPTests
+        - ReticleUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+    management:
+      shared: true
+  # Reticle and reticle would overwrite one another on the default macOS
+  # filesystem. Only the Xcode scheme needs a different name.
+  ReticleCLI:
+    build:
+      targets:
+        reticle: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+    management:
+      shared: true
+  reticle-mcp:
+    build:
+      targets:
+        reticle-mcp: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+    management:
+      shared: true
+targets:
+  ReticleCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/ReticleCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: ReticleCore
+        CODE_SIGNING_ALLOWED: NO
+  ReticleInspect:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/ReticleInspect
+    dependencies:
+      - target: ReticleCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: ReticleInspect
+        CODE_SIGNING_ALLOWED: NO
+  ReticleMCPCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/ReticleMCPCore
+    dependencies:
+      - target: ReticleCore
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: ReticleMCPCore
+        CODE_SIGNING_ALLOWED: NO
+  Reticle:
+    type: application
+    platform: macOS
+    # Xcode runs local builds in both Debug and Release. Only the Developer ID
+    # packaging path owns the shipping app's privacy grants and reticle:// URLs.
+    productName: Reticle Dev
+    sources:
+      - path: Sources/ReticleApp
+      - path: LICENSE
+        buildPhase: resources
+      - path: APP-LICENSE.txt
+        buildPhase: resources
+      - path: THIRD-PARTY-NOTICES.txt
+        buildPhase: resources
+      - path: assets/reticle-mark.svg
+        buildPhase: resources
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleInspect
+    postCompileScripts:
+      - name: Generate AppIcon.icns
+        script: '"$SRCROOT/scripts/generate-icon.sh" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/AppIcon.icns"'
+        inputFiles:
+          - $(SRCROOT)/scripts/generate-icon.sh
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/AppIcon.icns
+    settings:
+      base:
+        PRODUCT_NAME: Reticle Dev
+        EXECUTABLE_NAME: ReticleApp
+        PRODUCT_MODULE_NAME: ReticleApp
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reticle.Reticle.development
+        RETICLE_URL_NAME: dev.reticle.url.development
+        RETICLE_URL_SCHEME: reticle-dev
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Config/Reticle.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+  reticle:
+    type: tool
+    platform: macOS
+    productName: reticle
+    sources:
+      - path: Sources/ReticleCLI
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleInspect
+    settings:
+      base:
+        PRODUCT_NAME: reticle
+        PRODUCT_MODULE_NAME: ReticleCLI
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+  reticle-mcp:
+    type: tool
+    platform: macOS
+    productName: reticle-mcp
+    sources:
+      - path: Sources/ReticleMCP
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleMCPCore
+    settings:
+      base:
+        PRODUCT_NAME: reticle-mcp
+        PRODUCT_MODULE_NAME: ReticleMCP
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+  ReticleCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/ReticleCoreTests
+    dependencies:
+      - target: ReticleCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reticle.ReticleCoreTests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+  ReticleInspectTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/ReticleInspectTests
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleInspect
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reticle.ReticleInspectTests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+  ReticleMCPTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/ReticleMCPTests
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleMCPCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reticle.ReticleMCPTests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+  # Keep AppKit tests independent from the running menu bar app and TCC.
+  # SwiftPM imports the executable. Xcode compiles the same UI sources into
+  # the test bundle so its runner never registers a hotkey or opens a window.
+  ReticleUITests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/UI
+      - path: Sources/ReticleApp
+        excludes:
+          - ReticleAppMain.swift
+    dependencies:
+      - target: ReticleCore
+      - target: ReticleInspect
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.reticle.ReticleUITests
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic

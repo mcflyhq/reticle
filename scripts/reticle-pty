@@ -1,0 +1,661 @@
+#!/usr/bin/env python3
+"""
+Transparent PTY wrapper for terminal coding agents (`neon`, `agy`, `claude`,
+`codex`, `hermes`, `cursor-agent`) enabling clipboard image path injection via
+`reticle clip save --mode path`.
+
+Intercepts Reticle's private key sequence (`\\x1b[9993~`) and optional Ctrl+V
+image checks without clobbering `agy-clip` sequences (`\\x1b[9991~`, `\\x1b[9992~`).
+"""
+
+from __future__ import annotations
+
+import errno
+import fcntl
+import os
+import platform
+import pty
+import select
+import signal
+import stat
+import struct
+import subprocess
+import sys
+import termios
+import time
+import tty
+from dataclasses import dataclass
+from typing import Dict, List, Mapping, Optional, Tuple
+
+RETICLE_PTY_VERSION = "0.1.10"
+DEFAULT_CLIP_DIR = "/tmp/reticle-dev-clips"
+PREFIX_TIMEOUT_SEC = 0.025
+CLIP_TIMEOUT_SEC = 2.0
+
+SUPPORTED_AGENTS = (
+    "neon",
+    "agy",
+    "claude",
+    "codex",
+    "hermes",
+    "cursor-agent",
+)
+
+PASSTHROUGH_FLAGS = {"-h", "--help", "-v", "--version"}
+
+
+@dataclass(frozen=True)
+class TriggerSpec:
+    seq: bytes
+    mode: str  # "path" | "token"
+    private: bool = False  # True for Reticle's private CSI sequence (\x1b[9993~)
+
+
+def expand_with_env(path: str, env: Mapping[str, str]) -> str:
+    if path.startswith("~/"):
+        home = env.get("HOME") or os.path.expanduser("~")
+        return os.path.join(home, path[2:])
+    if path == "~":
+        return env.get("HOME") or os.path.expanduser("~")
+    return os.path.expanduser(path)
+
+
+def build_triggers(ctrl_v_enabled: bool = True, default_mode: str = "path") -> Tuple[TriggerSpec, ...]:
+    mode = default_mode if default_mode in ("path", "token") else "path"
+    triggers: List[TriggerSpec] = [
+        # Reticle private terminal keybind (never overlaps agy-clip 9991~ / 9992~)
+        TriggerSpec(b"\x1b[9993~", mode, private=True),
+    ]
+    if ctrl_v_enabled:
+        triggers.extend(
+            [
+                TriggerSpec(b"\x16", mode, private=False),
+                TriggerSpec(b"\x1b[118;5u", mode, private=False),
+                TriggerSpec(b"\x1b[118;5:1u", mode, private=False),
+            ]
+        )
+    triggers.sort(key=lambda t: len(t.seq), reverse=True)
+    return tuple(triggers)
+
+
+class TriggerScanner:
+    """Incremental byte-stream matcher with strict-prefix buffering."""
+
+    def __init__(self, triggers: Tuple[TriggerSpec, ...]) -> None:
+        self.triggers = triggers
+        self._pending = b""
+
+    @property
+    def has_pending(self) -> bool:
+        return bool(self._pending)
+
+    def feed(self, chunk: bytes) -> List[Tuple[str, object]]:
+        if not chunk:
+            return []
+        buf = self._pending + chunk
+        self._pending = b""
+        events: List[Tuple[str, object]] = []
+        literal = bytearray()
+        idx = 0
+        n = len(buf)
+        max_iters = n + 1
+        iters = 0
+
+        while idx < n and iters < max_iters:
+            iters += 1
+            tail = buf[idx:]
+
+            matched: Optional[TriggerSpec] = None
+            for spec in self.triggers:
+                if tail.startswith(spec.seq):
+                    matched = spec
+                    break
+            if matched is not None:
+                if literal:
+                    events.append(("bytes", bytes(literal)))
+                    literal.clear()
+                events.append(("trigger", matched))
+                idx += len(matched.seq)
+                continue
+
+            if any(spec.seq.startswith(tail) for spec in self.triggers):
+                self._pending = tail
+                break
+
+            literal.append(buf[idx])
+            idx += 1
+
+        if literal:
+            events.append(("bytes", bytes(literal)))
+        return events
+
+    def flush_pending(self) -> bytes:
+        out = self._pending
+        self._pending = b""
+        return out
+
+
+def usage() -> str:
+    return (
+        "Usage:\n"
+        "  reticle-pty [--force-pty] [--cmd <bin>] [args...]\n"
+        "  reticle-pty [--force-pty] -- <agent-cmd> [args...]\n"
+        "  reticle-pty [--force-pty] <agent-cmd> [args...]\n\n"
+        f"Supported agents: {', '.join(SUPPORTED_AGENTS)}\n"
+        "Options:\n"
+        "  --cmd <bin>    Target agent command or path\n"
+        "  --force-pty    Always allocate a PTY even if stdin/stdout are not TTYs\n"
+        "  --doctor       Check Reticle PTY and agent integration health\n"
+        "  --version      Show reticle-pty version\n"
+        "  -h, --help     Show this help\n"
+    )
+
+
+def parse_wrapper_args(
+    argv: List[str],
+) -> Tuple[Optional[str], bool, List[str]]:
+    """
+    Parse leading wrapper flags:
+      reticle-pty [--force-pty] [--cmd <bin>] [args...]
+      reticle-pty [--force-pty] -- <agent-cmd> [args...]
+      reticle-pty [--force-pty] <agent-cmd> [args...]
+    """
+    cmd_override: Optional[str] = None
+    force_pty = False
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--":
+            i += 1
+            if i < len(argv) and cmd_override is None:
+                cmd_override = argv[i]
+                i += 1
+            return cmd_override, force_pty, argv[i:]
+        if arg == "--cmd":
+            if i + 1 >= len(argv):
+                raise ValueError("Missing value for --cmd")
+            cmd_override = argv[i + 1]
+            i += 2
+        elif arg == "--force-pty":
+            force_pty = True
+            i += 1
+        elif arg.startswith("-"):
+            break
+        else:
+            if cmd_override is None:
+                cmd_override = arg
+                i += 1
+            break
+    return cmd_override, force_pty, argv[i:]
+
+
+def should_bypass_pty(
+    child_args: List[str],
+    *,
+    explicit_cmd: bool = False,
+    force_pty: bool,
+    stdin_tty: bool,
+    stdout_tty: bool,
+    env: Mapping[str, str],
+) -> bool:
+    if env.get("RETICLE_PTY_DISABLE") == "1":
+        return True
+    if not force_pty and (not stdin_tty or not stdout_tty):
+        return True
+    if not force_pty and any(a in PASSTHROUGH_FLAGS for a in child_args):
+        return True
+    return False
+
+
+def resolve_reticle_bin(env: Mapping[str, str]) -> str:
+    override = env.get("RETICLE_BIN", "").strip()
+    if override:
+        return expand_with_env(override, env)
+
+    folder = os.path.dirname(os.path.realpath(__file__))
+    if os.path.basename(folder) == "scripts":
+        return os.path.join(os.path.dirname(folder), ".build", "debug", "reticle")
+    return os.path.join(folder, "reticle")
+
+
+def resolve_target_bin(target: str, env: Mapping[str, str]) -> Optional[str]:
+    expanded = expand_with_env(target, env)
+    if os.path.sep in expanded:
+        if os.path.isfile(expanded) and os.access(expanded, os.X_OK):
+            return expanded
+        return None
+
+    self_real = os.path.realpath(__file__)
+    path_str = env.get("PATH", os.environ.get("PATH", ""))
+    for entry in path_str.split(os.pathsep):
+        if not entry:
+            continue
+        candidate = os.path.join(entry, expanded)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            if os.path.realpath(candidate) != self_real:
+                return candidate
+
+    local_fallback = expand_with_env(f"~/.local/bin/{expanded}", env)
+    if os.path.isfile(local_fallback) and os.access(local_fallback, os.X_OK):
+        if os.path.realpath(local_fallback) != self_real:
+            return local_fallback
+    return None
+
+
+def resolve_effective_mode(
+    spec: TriggerSpec, env: Optional[Mapping[str, str]] = None
+) -> str:
+    active_env: Mapping[str, str] = os.environ if env is None else env
+    override = active_env.get("RETICLE_CLIP_MODE", "").strip().lower()
+    if override in ("token", "path"):
+        return override
+    return spec.mode if spec.mode in ("token", "path") else "path"
+
+
+def write_all(fd: int, data: bytes) -> None:
+    view = memoryview(data)
+    offset = 0
+    total = len(data)
+    while offset < total:
+        try:
+            written = os.write(fd, view[offset:])
+            if written <= 0:
+                break
+            offset += written
+        except OSError as exc:
+            if exc.errno in (errno.EINTR, errno.EAGAIN):
+                continue
+            break
+
+
+def read_pbpaste_bytes() -> bytes:
+    try:
+        proc = subprocess.run(
+            ["/usr/bin/pbpaste"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=1.0,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+    except Exception:
+        pass
+    return b""
+
+
+def handle_trigger(
+    spec: TriggerSpec,
+    reticle_bin: str,
+    env: Optional[Mapping[str, str]] = None,
+) -> Tuple[bytes, bytes]:
+    """Return `(bytes_to_child_stdin, bytes_to_user_stdout)` for a matched trigger."""
+    effective_mode = resolve_effective_mode(spec, env)
+    sub_env = dict(env) if env is not None else None
+    try:
+        proc = subprocess.run(
+            [reticle_bin, "clip", "save", "--mode", effective_mode],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=CLIP_TIMEOUT_SEC,
+            env=sub_env,
+            check=False,
+        )
+        if proc.returncode == 0:
+            text = proc.stdout.decode("utf-8", errors="ignore").strip()
+            if text:
+                return text.encode("utf-8") + b" ", b""
+        if proc.returncode == 2:
+            if spec.private:
+                clip_text = read_pbpaste_bytes()
+                if clip_text:
+                    return clip_text, b""
+                return b"", b"\x07"
+            return spec.seq, b""
+    except Exception:
+        pass
+    return (b"" if spec.private else spec.seq), b""
+
+
+def run_doctor(env: Mapping[str, str]) -> int:
+    ok_all = True
+    checks: List[Tuple[str, str, str]] = []
+
+    if sys.platform == "darwin":
+        checks.append(("ok", "platform", f"macOS ({platform.mac_ver()[0] or platform.release()})"))
+    else:
+        ok_all = False
+        checks.append(("miss", "platform", f"{sys.platform} (requires macOS)"))
+
+    reticle_bin = resolve_reticle_bin(env)
+    if os.path.isfile(reticle_bin) and os.access(reticle_bin, os.X_OK):
+        checks.append(("ok", "reticle", reticle_bin))
+    else:
+        ok_all = False
+        checks.append(("miss", "reticle", f"not executable at {reticle_bin}"))
+
+    found_agents = [a for a in SUPPORTED_AGENTS if resolve_target_bin(a, env)]
+    if found_agents:
+        checks.append(("ok", "agents", ", ".join(found_agents)))
+    else:
+        checks.append(("warn", "agents", "none of supported agents found in PATH (use --cmd <bin>)"))
+
+    clip_raw = env.get("RETICLE_CLIP_DIR", "").strip() or DEFAULT_CLIP_DIR
+    clip_dir = expand_with_env(clip_raw, env)
+    if os.path.lexists(clip_dir):
+        st = os.lstat(clip_dir)
+        if stat.S_ISLNK(st.st_mode):
+            ok_all = False
+            checks.append(("miss", "clip_dir", f"{clip_dir} is a symlink (unsafe)"))
+        elif stat.S_ISDIR(st.st_mode):
+            perm = stat.S_IMODE(st.st_mode)
+            status = "ok" if perm == 0o700 else "warn"
+            checks.append((status, "clip_dir", f"{clip_dir} (mode {oct(perm)})"))
+        else:
+            ok_all = False
+            checks.append(("miss", "clip_dir", f"{clip_dir} exists and is not a directory"))
+    else:
+        checks.append(("ok", "clip_dir", f"{clip_dir} (created as 0700 on first paste)"))
+
+    ghostty_candidates = [
+        expand_with_env("~/.config/ghostty/config", env),
+        expand_with_env("~/Library/Application Support/com.mitchellh.ghostty/config", env),
+    ]
+    found_ghostty: Optional[str] = None
+    ghostty_wired = False
+    for gpath in ghostty_candidates:
+        if os.path.isfile(gpath):
+            found_ghostty = gpath
+            try:
+                with open(gpath, "r", encoding="utf-8") as fh:
+                    if "9993~" in fh.read():
+                        ghostty_wired = True
+                        break
+            except OSError:
+                pass
+    if found_ghostty and ghostty_wired:
+        checks.append(("ok", "ghostty", f"9993~ keybind found in {found_ghostty}"))
+    elif found_ghostty:
+        checks.append(("warn", "ghostty", f"no 9993~ keybind in {found_ghostty} (optional)"))
+    else:
+        checks.append(("ok", "ghostty", "no Ghostty config detected (optional)"))
+
+    for status, label, msg in checks:
+        print(f"[{status:<4}] {label:<10} {msg}")
+    return 0 if ok_all else 1
+
+
+def sync_winsize(stdin_fd: int, master_fd: int) -> None:
+    try:
+        packed = fcntl.ioctl(stdin_fd, termios.TIOCGWINSZ, b"\x00" * 8)
+        rows, cols, _, _ = struct.unpack("HHHH", packed)
+        if rows > 0 and cols > 0:
+            fcntl.ioctl(master_fd, termios.TIOCSWINSZ, packed)
+    except OSError:
+        pass
+
+
+def run_pty(
+    cmd: List[str],
+    reticle_bin: str,
+    ctrl_v_enabled: bool,
+    default_mode: str,
+    stdin_tty: bool,
+    env: Optional[Mapping[str, str]] = None,
+) -> int:
+    stdin_fd = sys.stdin.fileno()
+    stdout_fd = sys.stdout.fileno()
+    master_fd, slave_fd = pty.openpty()
+
+    old_tty = None
+    if stdin_tty:
+        try:
+            old_tty = termios.tcgetattr(stdin_fd)
+        except termios.error:
+            old_tty = None
+
+    sync_winsize(stdin_fd, slave_fd)
+
+    def _child_setup() -> None:
+        os.setsid()
+        try:
+            fcntl.ioctl(slave_fd, termios.TIOCSCTTY, 0)
+        except OSError:
+            pass
+
+    sigchld_r, sigchld_w = os.pipe()
+    os.set_blocking(sigchld_r, False)
+    os.set_blocking(sigchld_w, False)
+    prev_sigchld = None
+
+    def _on_sigchld(signum, frame) -> None:
+        try:
+            os.write(sigchld_w, b"\x00")
+        except OSError:
+            pass
+
+    try:
+        # Respect an inherited signal mask. A blocked SIGCHLD cannot wake select.
+        if signal.SIGCHLD not in signal.pthread_sigmask(signal.SIG_BLOCK, ()):
+            prev_sigchld = signal.signal(signal.SIGCHLD, _on_sigchld)
+    except Exception:
+        prev_sigchld = None
+
+    proc: Optional[subprocess.Popen[bytes]] = None
+    winsize_dirty = False
+    prev_sigwinch = None
+
+    def _on_sigwinch(signum, frame) -> None:
+        nonlocal winsize_dirty
+        winsize_dirty = True
+
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            stdin=slave_fd,
+            stdout=slave_fd,
+            stderr=slave_fd,
+            preexec_fn=_child_setup,
+            env=dict(env) if env is not None else None,
+            close_fds=True,
+        )
+        # Keep our slave descriptor until the master has been drained. On
+        # macOS the last slave close can discard unread output if the wrapper
+        # was descheduled while a short-lived child wrote and exited.
+
+        try:
+            prev_sigwinch = signal.signal(signal.SIGWINCH, _on_sigwinch)
+        except Exception:
+            prev_sigwinch = None
+
+        scanner = TriggerScanner(
+            build_triggers(ctrl_v_enabled=ctrl_v_enabled, default_mode=default_mode)
+        )
+        prefix_deadline: Optional[float] = None
+        stdin_open = True
+
+        if old_tty is not None:
+            tty.setraw(stdin_fd)
+
+        while True:
+            if winsize_dirty:
+                winsize_dirty = False
+                sync_winsize(stdin_fd, master_fd)
+
+            watch_fds = [master_fd, sigchld_r]
+            if stdin_open:
+                watch_fds.append(stdin_fd)
+
+            timeout: Optional[float] = None
+            if scanner.has_pending and prefix_deadline is not None:
+                timeout = max(0.0, prefix_deadline - time.monotonic())
+            elif prev_sigchld is None:
+                # Fall back to polling only if signal delivery is unavailable.
+                # Our slave can keep the master from reporting EOF.
+                timeout = 0.1
+
+            try:
+                readable, _, _ = select.select(watch_fds, [], [], timeout)
+            except InterruptedError:
+                continue
+
+            if sigchld_r in readable:
+                try:
+                    os.read(sigchld_r, 1024)
+                except OSError:
+                    pass
+
+            if not readable and scanner.has_pending:
+                flushed = scanner.flush_pending()
+                prefix_deadline = None
+                if flushed:
+                    write_all(master_fd, flushed)
+                continue
+
+            if stdin_open and stdin_fd in readable:
+                try:
+                    data = os.read(stdin_fd, 4096)
+                except OSError:
+                    data = b""
+                if not data:
+                    stdin_open = False
+                    if scanner.has_pending:
+                        flushed = scanner.flush_pending()
+                        prefix_deadline = None
+                        if flushed:
+                            write_all(master_fd, flushed)
+                else:
+                    events = scanner.feed(data)
+                    for kind, payload in events:
+                        if kind == "bytes":
+                            write_all(master_fd, payload)  # type: ignore[arg-type]
+                        elif kind == "trigger":
+                            child_bytes, user_bytes = handle_trigger(
+                                payload, reticle_bin, env=env  # type: ignore[arg-type]
+                            )
+                            if child_bytes:
+                                write_all(master_fd, child_bytes)
+                            if user_bytes:
+                                write_all(stdout_fd, user_bytes)
+                    if scanner.has_pending:
+                        prefix_deadline = time.monotonic() + PREFIX_TIMEOUT_SEC
+                    else:
+                        prefix_deadline = None
+
+            if master_fd in readable:
+                try:
+                    out = os.read(master_fd, 16384)
+                except OSError:
+                    break
+                if not out:
+                    break
+                write_all(stdout_fd, out)
+
+            if proc.poll() is not None:
+                break
+
+        # Child exit wakes the loop via the self-pipe. Forward every queued
+        # byte without waiting for an EOF that our own descriptor prevents.
+        while True:
+            try:
+                r, _, _ = select.select([master_fd], [], [], 0)
+                if not r:
+                    break
+                out = os.read(master_fd, 16384)
+                if not out:
+                    break
+                write_all(stdout_fd, out)
+            except OSError:
+                break
+    finally:
+        if old_tty is not None:
+            try:
+                termios.tcsetattr(stdin_fd, termios.TCSAFLUSH, old_tty)
+            except termios.error:
+                pass
+        if prev_sigwinch is not None:
+            try:
+                signal.signal(signal.SIGWINCH, prev_sigwinch)
+            except Exception:
+                pass
+        if prev_sigchld is not None:
+            try:
+                signal.signal(signal.SIGCHLD, prev_sigchld)
+            except Exception:
+                pass
+        for pipe_fd in (sigchld_r, sigchld_w, slave_fd, master_fd):
+            try:
+                os.close(pipe_fd)
+            except OSError:
+                pass
+
+    assert proc is not None
+    rc = proc.wait()
+    return rc if rc >= 0 else 128 + (-rc)
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    env = dict(os.environ)
+
+    if not raw_args:
+        sys.stderr.write(usage())
+        return 2
+
+    if raw_args[0] in ("-h", "--help"):
+        sys.stdout.write(usage())
+        return 0
+    if raw_args[0] == "--version":
+        print(f"reticle-pty {RETICLE_PTY_VERSION}")
+        return 0
+    if raw_args[0] == "--doctor":
+        return run_doctor(env)
+
+    try:
+        cmd_name, force_pty, child_args = parse_wrapper_args(raw_args)
+    except ValueError as exc:
+        sys.stderr.write(f"reticle-pty: {exc}\n")
+        return 2
+
+    if not cmd_name:
+        sys.stderr.write(usage())
+        return 2
+
+    target_bin = resolve_target_bin(cmd_name, env)
+    if not target_bin:
+        sys.stderr.write(f"reticle-pty: could not find `{cmd_name}` executable\n")
+        return 127
+
+    cmd = [target_bin] + child_args
+    stdin_tty = os.isatty(sys.stdin.fileno())
+    stdout_tty = os.isatty(sys.stdout.fileno())
+
+    if should_bypass_pty(
+        child_args,
+        explicit_cmd=True,
+        force_pty=force_pty,
+        stdin_tty=stdin_tty,
+        stdout_tty=stdout_tty,
+        env=env,
+    ):
+        os.execvp(target_bin, cmd)
+        return 127
+
+    ctrl_v_enabled = env.get("RETICLE_PTY_CTRL_V", "1") != "0"
+    default_mode = env.get("RETICLE_CLIP_MODE", "path").strip().lower()
+    if default_mode not in ("path", "token"):
+        default_mode = "path"
+    reticle_bin = resolve_reticle_bin(env)
+
+    return run_pty(
+        cmd,
+        reticle_bin=reticle_bin,
+        ctrl_v_enabled=ctrl_v_enabled,
+        default_mode=default_mode,
+        stdin_tty=stdin_tty,
+        env=env,
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

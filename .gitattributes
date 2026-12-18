@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+
+# Preserve upstream notices byte for byte.
+THIRD-PARTY-NOTICES.txt -text -whitespace
